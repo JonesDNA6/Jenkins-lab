@@ -1,0 +1,66 @@
+﻿jenkins:
+  systemMessage: "Jenkins administrado por JCasC (jenkins-unir)."
+  numExecutors: 0
+  mode: NORMAL
+  labelString: "controller"
+  remotingSecurity:
+    enabled: true
+  crumbIssuer:
+    standard: {}
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_USER}"
+          name: "Admin"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  nodes:
+    - permanent:
+        name: "agent01"
+        labelString: "docker linux"
+        remoteFS: "/home/jenkins/agent"
+        numExecutors: 2
+        mode: NORMAL
+        retentionStrategy: "always"
+        launcher:
+          inbound:
+            webSocket: ${JENKINS_WEB_SOCKET:-false}
+            workDirSettings:
+              disabled: false
+              failIfWorkDirIsMissing: false
+              internalDir: "remoting"
+    - permanent:
+        name: "agent02"
+        labelString: "maven java"
+        remoteFS: "/home/jenkins/agent"
+        numExecutors: 2
+        mode: NORMAL
+        retentionStrategy: "always"
+        launcher:
+          inbound:
+            webSocket: ${JENKINS_WEB_SOCKET:-false}
+            workDirSettings:
+              disabled: false
+              failIfWorkDirIsMissing: false
+              internalDir: "remoting"
+    - permanent:
+        name: "agent03"
+        labelString: "node js"
+        remoteFS: "/home/jenkins/agent"
+        numExecutors: 2
+        mode: NORMAL
+        retentionStrategy: "always"
+        launcher:
+          inbound:
+            webSocket: ${JENKINS_WEB_SOCKET:-false}
+            workDirSettings:
+              disabled: false
+              failIfWorkDirIsMissing: false
+              internalDir: "remoting"
+
+unclassified:
+  location:
+    url: "${JENKINS_URL:-http://jenkins-server:8080/}"
