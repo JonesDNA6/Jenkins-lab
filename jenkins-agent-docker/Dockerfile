@@ -1,10 +1,19 @@
-FROM jenkins/inbound-agent as agent
+# syntax=docker/dockerfile:1
+FROM jenkins/inbound-agent:alpine-jdk25
 
-FROM alpine:3.12.0
+USER root
+RUN apk add --no-cache \
+        bash \
+        curl \
+        docker-cli \
+        docker-cli-buildx \
+        docker-cli-compose \
+        git \
+        make \
+    && rm -rf /var/cache/apk/*
 
-RUN apk -U add openjdk8-jre docker git make
+COPY scripts/agent-entrypoint.sh /usr/local/bin/agent-entrypoint.sh
+RUN chmod +x /usr/local/bin/agent-entrypoint.sh
 
-COPY --from=agent /usr/local/bin/jenkins-agent /usr/local/bin/jenkins-agent
-COPY --from=agent /usr/share/jenkins/agent.jar /usr/share/jenkins/agent.jar
-
-ENTRYPOINT ["/usr/local/bin/jenkins-agent"]
+USER jenkins
+ENTRYPOINT ["/usr/local/bin/agent-entrypoint.sh"]
