@@ -1,14 +1,18 @@
-FROM jenkins/inbound-agent as agent
+# syntax=docker/dockerfile:1
+FROM jenkins/inbound-agent:jdk25
 
-FROM maven:3.6.3-jdk-11-slim
+USER root
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        curl \
+        git \
+        maven \
+        libfontconfig1 \
+        libfreetype6 \
+    && rm -rf /var/lib/apt/lists/*
 
-RUN apt-get update && \
-    apt-get install -y \
-    git \
-    libfontconfig1 \
-    libfreetype6
+COPY scripts/agent-entrypoint.sh /usr/local/bin/agent-entrypoint.sh
+RUN chmod +x /usr/local/bin/agent-entrypoint.sh
 
-COPY --from=agent /usr/local/bin/jenkins-agent /usr/local/bin/jenkins-agent
-COPY --from=agent /usr/share/jenkins/agent.jar /usr/share/jenkins/agent.jar
-
-ENTRYPOINT ["/usr/local/bin/jenkins-agent"]
+USER jenkins
+ENTRYPOINT ["/usr/local/bin/agent-entrypoint.sh"]
