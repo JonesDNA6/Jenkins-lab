@@ -1,0 +1,12 @@
+configuration-as-code
+git
+workflow-aggregator
+pipeline-stage-view
+docker-workflow
+credentials
+credentials-binding
+ssh-credentials
+matrix-auth
+ws-cleanup
+timestamper
+antisamy-markup-formatter
