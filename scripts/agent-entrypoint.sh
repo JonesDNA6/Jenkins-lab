@@ -18,7 +18,7 @@ done
 
 echo "[agent-bootstrap] Waiting for node ${JENKINS_AGENT_NAME_VAL} to be registered..."
 secret=""
-for i in $(seq 1 120); do
+for _ in $(seq 1 120); do
   secret=$(curl -fsS -u "${JENKINS_ADMIN_USER}:${JENKINS_ADMIN_PASSWORD}" "${JENKINS_URL_VAL}/computer/${JENKINS_AGENT_NAME_VAL}/jenkins-agent.jnlp" 2>/dev/null | sed -n 's/.*<application-desc><argument>\([a-z0-9]*\).*/\1/p' | head -n1 || true)
   if [ -n "$secret" ]; then
     break
