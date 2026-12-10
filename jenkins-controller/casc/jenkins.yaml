@@ -1,5 +1,5 @@
 ﻿jenkins:
-  systemMessage: "Jenkins administrado por JCasC (jenkins-unir)."
+  systemMessage: "Laboratorio DevOps con Jenkins administrado por JCasC."
   numExecutors: 0
   mode: NORMAL
   labelString: "controller"
