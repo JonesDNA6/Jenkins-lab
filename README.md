@@ -35,7 +35,8 @@ Stack reproducible de Jenkins para prácticas DevOps/CI. Incluye Jenkins control
 ├── jenkins-agent-maven/Dockerfile
 ├── jenkins-agent-node/Dockerfile
 └── scripts/
-    └── agent-entrypoint.sh
+    ├── agent-entrypoint.sh
+    └── validate.sh
 ```
 
 ## Configuración
@@ -113,6 +114,16 @@ GitLab: [http://localhost](http://localhost). Para uso docente/práctico suele s
 4. El secreto **no se guarda en el repo**; se obtiene en runtime desde el controller.
 
 > Nota de seguridad: los agentes reciben credenciales admin por entorno para poder leer su secreto JNLP. Esto es aceptable para lab/entorno controlado; para producción, usa un mecanismo de aprovisionamiento dedicado (JCasC con credenciales por agente, Vault, Kubernetes secrets por pod, o agentes efímeros creados por el orchestrator) y evita exponer credenciales admin a workloads de build.
+
+## Validación
+
+El script `scripts/validate.sh` ejecuta las validaciones estáticas del repo (sin construir imágenes). Requiere Docker para los checks de ShellCheck, yq y Groovy:
+
+```bash
+bash scripts/validate.sh
+```
+
+Comprueba: sintaxis bash del entrypoint, ShellCheck, validez YAML de `docker-compose.yml` y de `jenkins-controller/casc/jenkins.yaml` (yq), parse Groovy de `first_pipeline.groovy`, y `docker compose config --quiet`.
 
 ## Pipeline de ejemplo
 
