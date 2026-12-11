@@ -172,11 +172,63 @@ services:
     networks:
       - gitlab
 
+  selenium:
+    image: ${SELENIUM_IMAGE:-selenium/standalone-chrome:latest}
+    profiles: ["selenium"]
+    restart: unless-stopped
+    shm_size: "2gb"
+    environment:
+      SE_NODE_MAX_SESSIONS: "1"
+    ports:
+      - "${SELENIUM_HTTP_PORT:-4444}:4444"
+    networks:
+      - jenkins
+
+  sonarqube-db:
+    image: ${SONAR_DB_IMAGE:-postgres:16-alpine}
+    profiles: ["sonarqube"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SONAR_DB_USER:-sonar}
+      POSTGRES_PASSWORD: ${SONAR_DB_PASSWORD:-sonar-local-only}
+      POSTGRES_DB: ${SONAR_DB_NAME:-sonarqube}
+    volumes:
+      - sonarqube-db-data:/var/lib/postgresql/data
+    networks:
+      - sonarqube-backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  sonarqube:
+    image: ${SONARQUBE_IMAGE:-sonarqube:lts-community}
+    profiles: ["sonarqube"]
+    restart: unless-stopped
+    depends_on:
+      sonarqube-db:
+        condition: service_healthy
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://sonarqube-db:5432/${SONAR_DB_NAME:-sonarqube}
+      SONAR_JDBC_USERNAME: ${SONAR_DB_USER:-sonar}
+      SONAR_JDBC_PASSWORD: ${SONAR_DB_PASSWORD:-sonar-local-only}
+    ports:
+      - "${SONARQUBE_HTTP_PORT:-9000}:9000"
+    volumes:
+      - sonarqube-data:/opt/sonarqube/data
+      - sonarqube-extensions:/opt/sonarqube/extensions
+      - sonarqube-logs:/opt/sonarqube/logs
+    networks:
+      - jenkins
+      - sonarqube-backend
+
 networks:
   jenkins:
     name: jenkins
   gitlab:
     name: gitlab
+  sonarqube-backend:
 
 volumes:
   jenkins-data:
@@ -189,3 +241,7 @@ volumes:
   gitlab-logs:
   gitlab-data:
   gitlab-runner-config:
+  sonarqube-db-data:
+  sonarqube-data:
+  sonarqube-extensions:
+  sonarqube-logs:
