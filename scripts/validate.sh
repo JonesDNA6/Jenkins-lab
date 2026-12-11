@@ -17,8 +17,10 @@ docker run --rm -i mikefarah/yq:latest e - < "$REPO_ROOT/docker-compose.yml" > /
 echo "[validate] yq jenkins-controller/casc/jenkins.yaml"
 docker run --rm -i mikefarah/yq:latest e - < "$REPO_ROOT/jenkins-controller/casc/jenkins.yaml" > /dev/null
 
-echo "[validate] groovy sintaxis first_pipeline.groovy"
+echo "[validate] groovy sintaxis pipelines"
 docker run --rm -i groovy:latest groovy -e "new GroovyShell().parse(new File('/dev/stdin'))" < "$REPO_ROOT/first_pipeline.groovy"
+docker run --rm -i groovy:latest groovy -e "new GroovyShell().parse(new File('/dev/stdin'))" < "$REPO_ROOT/node_pipeline.groovy"
+docker run --rm -i groovy:latest groovy -e "new GroovyShell().parse(new File('/dev/stdin'))" < "$REPO_ROOT/docker_pipeline.groovy"
 
 echo "[validate] docker compose config --quiet"
 JENKINS_ADMIN_PASSWORD="${JENKINS_ADMIN_PASSWORD:-dummy}" docker compose config --quiet

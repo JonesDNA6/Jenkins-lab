@@ -28,6 +28,8 @@ Entorno local y reproducible para aprender CI/CD con Jenkins. El stack base incl
 ├── docker-compose.yml
 ├── README.md
 ├── first_pipeline.groovy
+├── node_pipeline.groovy
+├── docker_pipeline.groovy
 ├── jenkins-controller/
 │   ├── Dockerfile
 │   ├── plugins.txt
@@ -234,11 +236,17 @@ El script `scripts/validate.sh` ejecuta las validaciones estáticas del repo (si
 bash scripts/validate.sh
 ```
 
-Comprueba: sintaxis bash del entrypoint, ShellCheck, validez YAML de `docker-compose.yml` y de `jenkins-controller/casc/jenkins.yaml` (yq), parse Groovy de `first_pipeline.groovy`, y `docker compose config --quiet`.
+Comprueba: sintaxis bash del entrypoint, ShellCheck, validez YAML de `docker-compose.yml` y de `jenkins-controller/casc/jenkins.yaml` (yq), parse Groovy de los pipelines, y `docker compose config --quiet`.
 
-## Pipeline de ejemplo
+## Pipelines de ejemplo
 
-`first_pipeline.groovy` muestra la estructura declarativa básica. Para ejecutar un pipeline de un proyecto Maven en el agente correspondiente, se puede seleccionar la etiqueta `maven`:
+El repositorio incluye varios pipelines declarativos como base:
+
+- `first_pipeline.groovy`: Pipeline básico Maven con tests (JUnit), análisis estático (SonarQube) y pruebas de navegador (Selenium).
+- `node_pipeline.groovy`: Pipeline específico para Node.js con linting, unit testing y empaquetado.
+- `docker_pipeline.groovy`: Pipeline para agentes Docker que valida Compose y construye imágenes.
+
+Para ejecutar un pipeline de un proyecto en el agente correspondiente, selecciona la etiqueta adecuada en la configuración del Pipeline en Jenkins (`maven`, `node`, o `docker`):
 
 ```groovy
 pipeline {
