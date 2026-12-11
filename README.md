@@ -1,8 +1,8 @@
-# Repo para EIEC - DevOps - UNIR
+# Repo Jenkins Lab
 
 Stack reproducible de Jenkins para prácticas DevOps/CI. Incluye Jenkins controller configurado por **JCasC**, tres agentes inbound (Docker, Maven, Node) que se auto-registran, y servicios opcionales (Nexus, GitLab) vía Docker Compose.
 
-> Proyecto originalmente creado en 2020; modernizado a un flujo declarativo con Docker Compose + Jenkins Configuration as Code.
+> Proyecto creado como lab de Jenkins modernizado a un flujo declarativo con Docker Compose + Jenkins Configuration as Code.
 
 ## Qué incluye
 

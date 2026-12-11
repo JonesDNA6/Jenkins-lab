@@ -25,7 +25,7 @@ services:
   jenkins:
     build:
       context: ./jenkins-controller
-    image: jenkins-unir-controller:local
+    image: jenkins-lab-controller:local
     container_name: jenkins-server
     restart: unless-stopped
     depends_on:
@@ -61,7 +61,7 @@ services:
     build:
       context: .
       dockerfile: jenkins-agent-docker/Dockerfile
-    image: jenkins-unir-agent-docker:local
+    image: jenkins-lab-agent-docker:local
     container_name: jenkins-agent-docker
     restart: unless-stopped
     init: true
@@ -88,7 +88,7 @@ services:
     build:
       context: .
       dockerfile: jenkins-agent-maven/Dockerfile
-    image: jenkins-unir-agent-maven:local
+    image: jenkins-lab-agent-maven:local
     container_name: jenkins-agent-maven
     restart: unless-stopped
     init: true
@@ -111,7 +111,7 @@ services:
     build:
       context: .
       dockerfile: jenkins-agent-node/Dockerfile
-    image: jenkins-unir-agent-node:local
+    image: jenkins-lab-agent-node:local
     container_name: jenkins-agent-node
     restart: unless-stopped
     init: true
